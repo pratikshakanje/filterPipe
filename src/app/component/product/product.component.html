@@ -1,0 +1,43 @@
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4 alert alert-danger">BEAUTY PRODUCTS</h2>
+
+    <div class="row mb-4">
+
+        <div class="col-md-6">
+            <input type="text" class="form-control bg-light" placeholder="Search Product..." [(ngModel)]="searchProduct">
+        </div>
+
+        <div class="col-md-6">
+            <select class="form-control bg-light" [(ngModel)]="searchCategory">
+                <option value="">All Categories</option>
+                <option value="Skincare">Skincare</option>
+                <option value="Makeup">Makeup</option>
+                <option value="Haircare">Haircare</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-4" *ngFor="let prod of prodArr | filter:searchProduct:searchCategory">
+
+            <div class="card h-100 shadow ">
+
+                <img [src]="prod.image" class="card-img-top product-img" [alt]="prod.productName">
+
+                <div class="card-body">
+                    <h4>{{prod.productName}}</h4>
+                    <p>Brand: {{prod.brand}}</p>
+                    <p>Category: {{prod.category}}</p>
+                    <h5>{{prod.price | currency:'INR'}}</h5>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
